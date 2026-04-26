@@ -1,0 +1,10 @@
+services:
+  portfolio:
+    image: nguyentienthanh2909/portfolio
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: portfolio
+    restart: always
+    ports:
+      - "2909:3000"
