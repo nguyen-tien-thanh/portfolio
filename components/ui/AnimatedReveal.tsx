@@ -35,7 +35,7 @@ export function AnimatedReveal({
       className={className}
       initial={initial}
       animate={isInView ? { opacity: 1, x: 0, y: 0 } : initial}
-      transition={{ duration: 0.5, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
+      transition={{ duration: 0.5, delay, ease: [0.25, 0.46, 0.45, 0.94] as const }}
     >
       {children}
     </motion.div>
