@@ -24,19 +24,19 @@ interface Project {
 const projects: Project[] = [
   {
     index: "01",
-    title: "Fleet Management System",
-    subtitle: "Nx · Microservices · Kubernetes",
+    title: "Call Insight",
+    subtitle: "NestJS · n8n · Dify · Mar 2025 – Present",
     description:
-      "Enterprise fleet tracking platform — vehicle telemetry, route assignment, maintenance scheduling. Decomposed into NestJS microservices behind an API gateway.",
-    tech: ["NestJS", "Nx", "RabbitMQ", "PostgreSQL", "Kubernetes", "Pino", "Loki", "GitLab CI"],
+      "Post-call analysis platform that transcribes customer support calls, scores agent KPIs, and delivers AI-driven script suggestions and monthly reports.",
+    tech: ["NestJS", "FastAPI", "RabbitMQ", "Firebase", "Hugging Face", "n8n", "Dify", "React Admin", "TypeScript", "Docker", "Jenkins", "SFTP", "Nextcloud"],
     challenges: [
       {
-        label: "Event ordering under load",
-        description: "Out-of-order RabbitMQ telemetry caused bad location snapshots. Fixed with sequence IDs + a reorder buffer before state writes.",
+        label: "Reliable async pipeline",
+        description: "Used RabbitMQ to decouple transcription, analysis, and scoring stages — each step retries independently without blocking the call ingestion flow.",
       },
       {
-        label: "K8s probe tuning",
-        description: "Aggressive probes crashed services mid-migration. Added /health/ready checking migration state and tuned initialDelaySeconds.",
+        label: "AI scoring consistency",
+        description: "Dify prompt chains with structured output schemas kept KPI scoring deterministic across different call lengths and agent styles.",
       },
     ],
     accent: "text-indigo-400",
@@ -44,19 +44,19 @@ const projects: Project[] = [
   },
   {
     index: "02",
-    title: "Admin Dashboard System",
-    subtitle: "Refine · Ant Design · Custom dataProvider",
+    title: "Payload — Multi-tenant Marketplace",
+    subtitle: "Payload CMS · Next.js · ShadCN · Mar 2025 – Present",
     description:
-      "Internal admin layer with complex filtering, sorting, and nested relation editing. Custom Refine dataProvider wired to an internal REST API.",
-    tech: ["React", "Refine", "Ant Design", "TypeScript", "NestJS", "Prisma", "PostgreSQL"],
+      "Headless CMS-powered marketplace where each tenant manages storefront content independently while sharing a common backend and access-control layer.",
+    tech: ["Payload CMS", "Next.js", "React", "TypeScript", "Tailwind CSS", "ShadCN", "Docker"],
     challenges: [
       {
-        label: "Custom dataProvider",
-        description: "Default Refine assumptions didn't match our API. Wrote a full custom provider with batched mutations and rollback on failure.",
+        label: "Per-tenant access control",
+        description: "Configured Payload collections with tenant-scoped hooks so content reads and writes are isolated without separate database instances.",
       },
       {
-        label: "Permission-aware UI",
-        description: "Role-based access layer on top of Refine's accessControl — conditionally renders actions without leaking routes.",
+        label: "Dynamic content rendering",
+        description: "Fetched tenant config at request time via Payload APIs and conditionally rendered storefront layouts — zero shared state leakage.",
       },
     ],
     accent: "text-cyan-400",
@@ -64,23 +64,63 @@ const projects: Project[] = [
   },
   {
     index: "03",
-    title: "Novel Publishing Platform",
-    subtitle: "Next.js · Payload CMS · Auth · Media",
+    title: "Nexbus",
+    subtitle: "Loopback 4 · Redis · HocusPocus · Nov 2022 – Mar 2025",
     description:
-      "Web novel platform — authors publish chapters, readers follow series. Next.js App Router + Payload CMS for content, auth, and media management.",
-    tech: ["Next.js", "Payload CMS", "TypeScript", "PostgreSQL", "MinIO", "Google OAuth", "Resend"],
+      "Backend API gateway serving merchants like Dam Sen Water Park and Nha Hat Phuong Nam — ticket sales, check-in management, and real-time bus tracking.",
+    tech: ["Loopback 4", "React Admin", "Redis", "HocusPocus", "MDX", "Makeplane", "Docker"],
     challenges: [
       {
-        label: "Media pipeline",
-        description: "Server-side resize via sharp, MinIO as S3-compatible store, presigned URLs for direct client uploads.",
+        label: "Real-time GPS tracking",
+        description: "Used HocusPocus to broadcast live location and ETA updates for BusNoiBai — speed calculations derived from GPS delta with server-side smoothing.",
       },
       {
-        label: "Unified auth",
-        description: "Google OAuth + email/password merged into one session model. Payload auth hooks handle the account-merge edge case.",
+        label: "Dynamic merchant templates",
+        description: "MDX-based template engine let each merchant customize API responses and storefront layouts without code deploys.",
+      },
+    ],
+    accent: "text-orange-400",
+    accentBg: "bg-orange-500/5 border-orange-500/20",
+  },
+  {
+    index: "04",
+    title: "Miami — Merchant Storefront",
+    subtitle: "Next.js · Strapi · i18n · Nov 2022 – Mar 2025",
+    description:
+      "Flexible multi-language storefront solution built on Strapi CMS, letting merchants customize their online presence without touching code.",
+    tech: ["Next.js", "TypeScript", "Strapi CMS", "Tailwind CSS", "ShadCN", "i18n", "Docker"],
+    challenges: [
+      {
+        label: "CMS-driven layouts",
+        description: "Strapi content types mapped to configurable page sections — merchants rearrange blocks via the CMS UI with no frontend deploys.",
+      },
+      {
+        label: "i18n at scale",
+        description: "Locale switching at the route level with Strapi localization fields; fallback chains prevent blank content when translations are missing.",
       },
     ],
     accent: "text-violet-400",
     accentBg: "bg-violet-500/5 border-violet-500/20",
+  },
+  {
+    index: "05",
+    title: "SkinConnect",
+    subtitle: "Svelte · NestJS · Meilisearch · Jul – Dec 2023",
+    description:
+      "Mobile-optimized web app for dermatology clinics — patient management, fast medical record search, secure image storage, and async notifications.",
+    tech: ["Svelte", "TypeScript", "Meilisearch", "MinIO", "Redis", "RabbitMQ", "PostgreSQL", "Pretix", "Makeplane"],
+    challenges: [
+      {
+        label: "Fast patient search",
+        description: "Meilisearch index synced from Postgres via RabbitMQ events — sub-50ms fuzzy search across 100k+ patient records.",
+      },
+      {
+        label: "Secure image storage",
+        description: "Medical images stored in MinIO with presigned URLs; access scoped to the treating physician's session to meet data-privacy requirements.",
+      },
+    ],
+    accent: "text-emerald-400",
+    accentBg: "bg-emerald-500/5 border-emerald-500/20",
   },
 ];
 
