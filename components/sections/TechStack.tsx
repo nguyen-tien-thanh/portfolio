@@ -24,9 +24,16 @@ const skillGroups: SkillGroup[] = [
     dotColor: "bg-indigo-500",
     skills: [
       { name: "NestJS", note: "primary framework" },
+      { name: "FastAPI" },
+      { name: "Loopback 4" },
+      { name: "Strapi", note: "headless CMS" },
       { name: "Prisma", note: "ORM + migrations" },
       { name: "PostgreSQL", note: "relational data" },
+      { name: "MySQL" },
+      { name: "ClickHouse", note: "analytics" },
+      { name: "SQL Server" },
       { name: "MongoDB", note: "document store" },
+      { name: "Firebase", note: "realtime database" },
       { name: "REST + OpenAPI" },
     ],
   },
@@ -38,6 +45,9 @@ const skillGroups: SkillGroup[] = [
       { name: "Next.js", note: "App Router" },
       { name: "React" },
       { name: "TypeScript" },
+      { name: "Shadcn UI" },
+      { name: "Leaflet", note: "maps" },
+      { name: "HocusPocus", note: "collaborative editing" },
       { name: "Refine", note: "admin framework" },
       { name: "Ant Design" },
       { name: "Tailwind CSS" },
@@ -50,9 +60,21 @@ const skillGroups: SkillGroup[] = [
     skills: [
       { name: "Docker", note: "containerization" },
       { name: "Kubernetes", note: "orchestration" },
+      { name: "Cloudflare", note: "DNS · wildcard · multi-tenant proxy" },
       { name: "GitLab CI/CD" },
-      { name: "Cloudflare Tunnel" },
+      { name: "Jenkins" },
       { name: "Nginx" },
+    ],
+  },
+  {
+    category: "AI & Automation",
+    color: "text-violet-400",
+    dotColor: "bg-violet-500",
+    skills: [
+      { name: "Dify", note: "AI app builder" },
+      { name: "N8n", note: "workflow automation" },
+      { name: "Langfuse", note: "LLM observability" },
+      { name: "Open WebUI", note: "self-hosted LLM UI" },
     ],
   },
   {
@@ -61,10 +83,26 @@ const skillGroups: SkillGroup[] = [
     dotColor: "bg-emerald-500",
     skills: [
       { name: "RabbitMQ", note: "message broker" },
+      { name: "Redis", note: "cache · pub/sub" },
+      { name: "Meilisearch", note: "full-text search" },
+      { name: "Metabase", note: "BI & analytics" },
+      { name: "ELK Stack", note: "search & analytics" },
+      { name: "Grafana", note: "dashboards & alerts" },
       { name: "Pino", note: "structured logging" },
       { name: "Loki", note: "log aggregation" },
-      { name: "Nx Monorepo" },
       { name: "MinIO / S3" },
+    ],
+  },
+  {
+    category: "Platforms & CRM",
+    color: "text-rose-400",
+    dotColor: "bg-rose-500",
+    skills: [
+      { name: "Chatwoot", note: "Zalo · Facebook" },
+      { name: "Pretix", note: "event ticketing" },
+      { name: "Bitrix24" },
+      { name: "Odoo" },
+      { name: "Makeplane", note: "project management" },
     ],
   },
 ];
@@ -116,7 +154,7 @@ export function TechStack() {
           />
         </AnimatedReveal>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {skillGroups.map((group, i) => (
             <SkillCard key={group.category} group={group} delay={0.05 * i} />
           ))}
@@ -126,7 +164,7 @@ export function TechStack() {
           <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/30">
             <p className="text-xs font-mono text-slate-500 leading-relaxed">
               <span className="text-slate-400">$ </span>
-              also familiar with: Payload CMS · Google OAuth · Resend / SMTP · Grafana · Redis · Swagger UI · Postman · GitHub Actions
+              also familiar with: Payload CMS · Google OAuth · Resend / SMTP · Nx Monorepo · Swagger UI · Postman · GitHub Actions
             </p>
           </div>
         </AnimatedReveal>
