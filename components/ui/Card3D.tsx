@@ -6,11 +6,16 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 interface Card3DProps {
   children: React.ReactNode;
   className?: string;
-  depth?: number;      // max tilt angle in degrees
+  depth?: number; // max tilt angle in degrees
   shine?: boolean;
 }
 
-export function Card3D({ children, className = "", depth = 14, shine = true }: Card3DProps) {
+export function Card3D({
+  children,
+  className = "",
+  depth = 14,
+  shine = true,
+}: Card3DProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [hovering, setHovering] = useState(false);
 
@@ -20,8 +25,14 @@ export function Card3D({ children, className = "", depth = 14, shine = true }: C
   const shineY = useMotionValue(50);
 
   const spring = { stiffness: 200, damping: 22 };
-  const rotateX = useSpring(useTransform(rawY, [-1, 1], [depth, -depth]), spring);
-  const rotateY = useSpring(useTransform(rawX, [-1, 1], [-depth, depth]), spring);
+  const rotateX = useSpring(
+    useTransform(rawY, [-1, 1], [depth, -depth]),
+    spring,
+  );
+  const rotateY = useSpring(
+    useTransform(rawX, [-1, 1], [-depth, depth]),
+    spring,
+  );
   const scale = useSpring(hovering ? 1.03 : 1, { stiffness: 250, damping: 20 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -72,7 +83,7 @@ export function Card3D({ children, className = "", depth = 14, shine = true }: C
               background: useTransform(
                 [shineX, shineY],
                 ([sx, sy]) =>
-                  `radial-gradient(circle at ${sx}% ${sy}%, rgba(255,255,255,0.07) 0%, transparent 60%)`
+                  `radial-gradient(circle at ${sx}% ${sy}%, rgba(255,255,255,0.07) 0%, transparent 60%)`,
               ),
             }}
           />

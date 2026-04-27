@@ -62,7 +62,8 @@ export function SectionCanvas({ className = "", init }: SectionCanvasProps) {
       window.removeEventListener("resize", onResize);
       mount.removeEventListener("mousemove", onMouseMove);
       renderer.dispose();
-      if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement);
+      if (mount.contains(renderer.domElement))
+        mount.removeChild(renderer.domElement);
     };
   }, [init]);
 
@@ -74,5 +75,11 @@ export function SectionCanvas({ className = "", init }: SectionCanvasProps) {
     };
   }, [setup]);
 
-  return <div ref={mountRef} className={`absolute inset-0 -z-10 ${className}`} aria-hidden="true" />;
+  return (
+    <div
+      ref={mountRef}
+      className={`absolute inset-0 -z-10 ${className}`}
+      aria-hidden="true"
+    />
+  );
 }

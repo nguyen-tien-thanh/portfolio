@@ -1,6 +1,12 @@
 "use client";
 
-import { motion, useScroll, useMotionValue, useMotionValueEvent, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useMotionValue,
+  useMotionValueEvent,
+  AnimatePresence,
+} from "framer-motion";
 import { useState, useEffect } from "react";
 
 const navLinks = [
@@ -24,7 +30,9 @@ export function Navbar() {
 
   // Close menu on resize to desktop
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth >= 768) setMobileOpen(false); };
+    const onResize = () => {
+      if (window.innerWidth >= 768) setMobileOpen(false);
+    };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
@@ -80,17 +88,25 @@ export function Navbar() {
             >
               <motion.span
                 className="block w-5 h-px bg-slate-300 origin-center"
-                animate={mobileOpen ? { rotate: 45, y: 3 } : { rotate: 0, y: 0 }}
+                animate={
+                  mobileOpen ? { rotate: 45, y: 3 } : { rotate: 0, y: 0 }
+                }
                 transition={{ duration: 0.2 }}
               />
               <motion.span
                 className="block w-5 h-px bg-slate-300 origin-center"
-                animate={mobileOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
+                animate={
+                  mobileOpen
+                    ? { opacity: 0, scaleX: 0 }
+                    : { opacity: 1, scaleX: 1 }
+                }
                 transition={{ duration: 0.2 }}
               />
               <motion.span
                 className="block w-5 h-px bg-slate-300 origin-center"
-                animate={mobileOpen ? { rotate: -45, y: -5 } : { rotate: 0, y: 0 }}
+                animate={
+                  mobileOpen ? { rotate: -45, y: -5 } : { rotate: 0, y: 0 }
+                }
                 transition={{ duration: 0.2 }}
               />
             </button>

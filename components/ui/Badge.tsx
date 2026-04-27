@@ -4,7 +4,11 @@ interface BadgeProps {
   className?: string;
 }
 
-export function Badge({ children, variant = "default", className = "" }: BadgeProps) {
+export function Badge({
+  children,
+  variant = "default",
+  className = "",
+}: BadgeProps) {
   const variants = {
     default: "bg-indigo-500/10 text-indigo-300 border border-indigo-500/20",
     outline: "bg-transparent text-slate-400 border border-slate-700",

@@ -113,8 +113,12 @@ function SkillCard({ group, delay }: { group: SkillGroup; delay: number }) {
       <Card3D depth={12} shine className="h-full rounded-xl">
         <div className="h-full p-6 rounded-xl border bg-slate-900/40 backdrop-blur-sm transition-all duration-300 border-slate-800 group">
           <div className="flex items-start gap-3 mb-5 min-h-8">
-            <div className={`w-2 h-2 rounded-full mt-0.5 shrink-0 ${group.dotColor}`} />
-            <h3 className={`text-sm font-semibold font-mono leading-snug ${group.color}`}>
+            <div
+              className={`w-2 h-2 rounded-full mt-0.5 shrink-0 ${group.dotColor}`}
+            />
+            <h3
+              className={`text-sm font-semibold font-mono leading-snug ${group.color}`}
+            >
               {group.category}
             </h3>
           </div>
@@ -129,9 +133,13 @@ function SkillCard({ group, delay }: { group: SkillGroup; delay: number }) {
                 transition={{ delay: delay + 0.05 * i, duration: 0.3 }}
                 className="flex items-baseline gap-2"
               >
-                <span className="text-sm text-slate-300 font-medium shrink-0">{skill.name}</span>
+                <span className="text-sm text-slate-300 font-medium shrink-0">
+                  {skill.name}
+                </span>
                 {skill.note && (
-                  <span className="text-xs text-slate-600 font-mono truncate">{skill.note}</span>
+                  <span className="text-xs text-slate-600 font-mono truncate">
+                    {skill.note}
+                  </span>
                 )}
               </motion.li>
             ))}
@@ -164,7 +172,8 @@ export function TechStack() {
           <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/30">
             <p className="text-xs font-mono text-slate-500 leading-relaxed">
               <span className="text-slate-400">$ </span>
-              also familiar with: Payload CMS · Google OAuth · Resend / SMTP · Nx Monorepo · Swagger UI · Postman · GitHub Actions
+              also familiar with: Payload CMS · Google OAuth · Resend / SMTP ·
+              Nx Monorepo · Swagger UI · Postman · GitHub Actions
             </p>
           </div>
         </AnimatedReveal>

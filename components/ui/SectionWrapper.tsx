@@ -4,7 +4,11 @@ interface SectionWrapperProps {
   className?: string;
 }
 
-export function SectionWrapper({ id, children, className = "" }: SectionWrapperProps) {
+export function SectionWrapper({
+  id,
+  children,
+  className = "",
+}: SectionWrapperProps) {
   return (
     <section
       id={id}
@@ -21,7 +25,11 @@ interface SectionHeadingProps {
   description?: string;
 }
 
-export function SectionHeading({ label, title, description }: SectionHeadingProps) {
+export function SectionHeading({
+  label,
+  title,
+  description,
+}: SectionHeadingProps) {
   return (
     <div className="mb-16">
       <span className="text-xs font-mono text-indigo-400 tracking-widest uppercase mb-3 block">
@@ -31,7 +39,9 @@ export function SectionHeading({ label, title, description }: SectionHeadingProp
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-slate-400 max-w-2xl leading-relaxed">{description}</p>
+        <p className="mt-4 text-slate-400 max-w-2xl leading-relaxed">
+          {description}
+        </p>
       )}
     </div>
   );
