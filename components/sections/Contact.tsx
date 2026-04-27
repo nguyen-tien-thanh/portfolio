@@ -1,8 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
-import { SectionWrapper, SectionHeading } from "@/components/ui/SectionWrapper";
+import { SectionHeading, SectionWrapper } from "@/components/ui/SectionWrapper";
+import { motion } from "framer-motion";
 
 const contactLinks = [
   {
@@ -10,8 +10,18 @@ const contactLinks = [
     value: "nguyentienthanh.contact@gmail.com",
     href: "mailto:nguyentienthanh.contact@gmail.com",
     icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+      <svg
+        className="w-5 h-5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth={1.5}
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
+        />
       </svg>
     ),
   },
@@ -32,22 +42,31 @@ export function Contact() {
     <section id="contact" className="relative py-24">
       <div
         className="absolute bottom-0 left-1/2 -translate-x-1/2 w-150 h-75 pointer-events-none opacity-[0.06]"
-        style={{ background: "radial-gradient(ellipse, #6366f1 0%, transparent 70%)" }}
+        style={{
+          background: "radial-gradient(ellipse, #6366f1 0%, transparent 70%)",
+        }}
       />
 
       <SectionWrapper>
         <div className="max-w-xl mx-auto text-center">
           <AnimatedReveal>
-            <SectionHeading label="// contact" title="Let's build something together" />
+            <SectionHeading
+              label="// contact"
+              title="Let's build something together"
+            />
           </AnimatedReveal>
 
           <AnimatedReveal delay={0.1}>
             <p className="text-slate-400 text-sm leading-relaxed mb-10 -mt-8">
-              Open to interesting engineering problems — full-time, contract, or just a conversation.
+              Open to interesting engineering problems — full-time, contract, or
+              just a conversation.
             </p>
           </AnimatedReveal>
 
-          <AnimatedReveal delay={0.15} className="flex flex-row flex-wrap gap-3 justify-center mb-14">
+          <AnimatedReveal
+            delay={0.15}
+            className="flex flex-row flex-wrap gap-3 justify-center mb-14"
+          >
             {contactLinks.map((link) => (
               <motion.a
                 key={link.label}
@@ -57,27 +76,25 @@ export function Contact() {
                 transition={{ duration: 0.18 }}
                 className="flex items-center gap-3 px-5 py-3.5 rounded-xl border border-slate-800 bg-slate-900/40 hover:border-indigo-500/30 hover:bg-slate-900/70 transition-colors group"
                 target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                rel={
+                  link.href.startsWith("http")
+                    ? "noopener noreferrer"
+                    : undefined
+                }
               >
                 <span className="text-slate-500 group-hover:text-indigo-400 transition-colors shrink-0">
                   {link.icon}
                 </span>
                 <div className="text-left">
-                  <p className="text-xs text-slate-600 font-mono">{link.label}</p>
+                  <p className="text-xs text-slate-600 font-mono">
+                    {link.label}
+                  </p>
                   <p className="text-sm text-slate-300 group-hover:text-slate-100 transition-colors font-medium">
                     {link.value}
                   </p>
                 </div>
               </motion.a>
             ))}
-          </AnimatedReveal>
-
-          <AnimatedReveal delay={0.3}>
-            <div className="border-t border-slate-800/60 pt-8">
-              <p className="font-mono text-xs text-slate-700">
-                Nguyen Tien Thanh · Built with Next.js, Tailwind, Framer Motion
-              </p>
-            </div>
           </AnimatedReveal>
         </div>
       </SectionWrapper>

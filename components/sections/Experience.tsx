@@ -2,7 +2,7 @@
 
 import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
 import { Badge } from "@/components/ui/Badge";
-import { SectionWrapper, SectionHeading } from "@/components/ui/SectionWrapper";
+import { SectionHeading, SectionWrapper } from "@/components/ui/SectionWrapper";
 
 interface ExperienceItem {
   period: string;
@@ -15,32 +15,90 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
-    period: "2024 — Present",
-    role: "Fullstack Engineer",
-    company: "Current Position",
-    type: "Full-time",
+    period: "Mar 2025 — Present",
+    role: "Fullstack Developer",
+    company: "VietMap",
+    type: "Full-time · Ho Chi Minh",
     bullets: [
-      "Designed Nx monorepo with 4 NestJS microservices, 2 frontend apps, 6 shared libraries",
-      "RabbitMQ pipeline for vehicle telemetry — dead-letter queues, fault-tolerant replay",
-      "Migrated Docker Compose → Kubernetes with Helm charts, HPA, GitLab CI rollouts",
-      "Pino + Loki log aggregation — incident MTTR from hours to under 15 min",
-      "Cut p95 query time from 4s → 120ms via composite indices and Prisma rewrite",
+      "Built audio-to-text processing service using Hugging Face models for post-call transcription and analysis (Call Insight)",
+      "Automated call workflows in n8n — audio ingestion, transcription, KPI scoring, and Nextcloud sync",
+      "Integrated Dify for AI-powered script suggestions and agent performance evaluation",
+      "Extended Chatwoot for omnichannel messaging across Zalo, Facebook, Email, and SMS",
+      "Built n8n flows to parse incoming SMS bank transfers and auto-generate sales orders and customer records",
     ],
-    tech: ["NestJS", "Nx", "RabbitMQ", "PostgreSQL", "Kubernetes", "GitLab CI", "Pino", "Loki"],
+    tech: [
+      "NestJS",
+      "FastAPI",
+      "n8n",
+      "Dify",
+      "Hugging Face",
+      "RabbitMQ",
+      "Firebase",
+      "Chatwoot",
+      "Docker",
+      "Jenkins",
+    ],
   },
   {
-    period: "2022 — 2024",
-    role: "Backend Developer",
-    company: "Previous Role",
-    type: "Full-time",
+    period: "Feb 2025 — Present",
+    role: "Collaborator",
+    company: "Nexpando",
+    type: "Part-time · Ho Chi Minh",
     bullets: [
-      "Built REST APIs with NestJS for both admin dashboard and mobile app",
-      "Designed multi-tenant PostgreSQL schema with row-level security",
-      "Delivered Refine + Ant Design admin dashboard with custom dataProvider",
-      "Set up GitLab CI/CD + Docker environments; eliminated environment drift bugs",
-      "Integrated Google OAuth, MinIO media uploads, and Resend email in Payload CMS platform",
+      "Continue contributing to Nexbus and Miami projects on a part-time basis alongside VietMap",
+      "Support infrastructure maintenance and feature development as needed",
     ],
-    tech: ["NestJS", "PostgreSQL", "Prisma", "Refine", "Ant Design", "Next.js", "Docker", "Payload CMS"],
+    tech: ["Loopback 4", "Next.js", "Docker", "Cloudflare"],
+  },
+  {
+    period: "Nov 2021 — Feb 2025",
+    role: "Fullstack Developer",
+    company: "Nexpando",
+    type: "Full-time · Ho Chi Minh",
+    bullets: [
+      "Built real-time bus location tracking with GPS-based ETA calculations for BusNoiBai (Nexbus)",
+      "Developed multi-tenant storefront platform (Miami) — reduced new tenant setup time from 30 min to under 5 min",
+      "Engineered monolith backend in a monorepo, serving as API gateway for Nexbus, Miami, and SkinConnect",
+      "Customized ERP workflows and Payload CMS for multi-tenant marketplace (Payload project)",
+      "Managed infrastructure across multiple domains with Cloudflare, wildcard DNS, and Nginx reverse proxy",
+      "Built Firebase functions for video upload processing, significantly reducing processing time",
+    ],
+    tech: [
+      "Loopback 4",
+      "Next.js",
+      "React Admin",
+      "Payload CMS",
+      "Strapi",
+      "Redis",
+      "HocusPocus",
+      "Cloudflare",
+      "Docker",
+      "Firebase",
+    ],
+  },
+  {
+    period: "Jul 2023 — Dec 2023",
+    role: "Fullstack Developer",
+    company: "Freelance",
+    type: "Contract · Sweden",
+    bullets: [
+      "Built a mobile-first dermatology clinic web app with monolithic architecture (SkinConnect)",
+      "Integrated MinIO for secure medical image storage — 100% compliance with data protection policies",
+      "Implemented Meilisearch for fast fuzzy search across patient records",
+      "Configured RabbitMQ and Redis for reliable async communication between services",
+      "Used Makeplane to centralize medical records, patient profiles, and clinic workflows",
+    ],
+    tech: [
+      "Svelte",
+      "TypeScript",
+      "Meilisearch",
+      "MinIO",
+      "RabbitMQ",
+      "Redis",
+      "PostgreSQL",
+      "Pretix",
+      "Makeplane",
+    ],
   },
 ];
 
@@ -70,15 +128,24 @@ export function Experience() {
                     </span>
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-4">
-                        <h3 className="text-base font-bold text-slate-100">{exp.role}</h3>
-                        <span className="text-slate-600 text-sm">@ {exp.company}</span>
+                        <h3 className="text-base font-bold text-slate-100">
+                          {exp.role}
+                        </h3>
+                        <span className="text-slate-600 text-sm">
+                          @ {exp.company}
+                        </span>
                         <Badge variant="outline">{exp.type}</Badge>
                       </div>
 
                       <ul className="space-y-2 mb-4">
                         {exp.bullets.map((bullet, bi) => (
-                          <li key={bi} className="flex gap-3 text-sm text-slate-400">
-                            <span className="text-indigo-500 mt-0.5 shrink-0 text-xs">▸</span>
+                          <li
+                            key={bi}
+                            className="flex gap-3 text-sm text-slate-400"
+                          >
+                            <span className="text-indigo-500 mt-0.5 shrink-0 text-xs">
+                              ▸
+                            </span>
                             <span className="leading-relaxed">{bullet}</span>
                           </li>
                         ))}
@@ -86,7 +153,9 @@ export function Experience() {
 
                       <div className="flex flex-wrap gap-1.5">
                         {exp.tech.map((t) => (
-                          <Badge key={t} variant="default">{t}</Badge>
+                          <Badge key={t} variant="default">
+                            {t}
+                          </Badge>
                         ))}
                       </div>
                     </div>
